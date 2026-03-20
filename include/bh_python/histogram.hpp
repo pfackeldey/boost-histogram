@@ -7,6 +7,8 @@
 
 #include <bh_python/pybind11.hpp>
 
+#include <bh_python/storage.hpp>
+
 #include <bh_python/accumulators/mean.hpp>
 #include <bh_python/accumulators/weighted_mean.hpp>
 #include <bh_python/accumulators/weighted_sum.hpp>
@@ -78,6 +80,12 @@ py::buffer_info make_buffer(bh::histogram<A, bh::dense_storage<T>>& h, bool flow
     const auto& axes = bh::unsafe_access::axes(h);
     auto& storage    = bh::unsafe_access::storage(h);
     return detail::make_buffer_impl(axes, flow, &storage[0]);
+}
+
+template <class A, class T>
+py::buffer_info make_buffer(bh::histogram<A, storage::sparse_storage<T>>& h,
+                            bool flow) {
+    return py::buffer_info(); // sparse storage does not support buffer interface
 }
 
 /// Specialization for unlimited_buffer

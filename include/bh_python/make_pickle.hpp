@@ -191,6 +191,11 @@ class tuple_oarchive {
     //     return operator<<(static_cast<py::object&>(m));
     // }
 
+    template <class T>
+    tuple_oarchive& operator<<(const std::unordered_map<size_t, T>& m) {
+        return *this;
+    }
+
     tuple_oarchive& operator<<(const py::str& m) {
         return operator<<(static_cast<const py::object&>(m));
     }
@@ -300,6 +305,11 @@ class tuple_iarchive {
     }
 
     // put specializations here that side-step normal serialization
+
+    template <class T>
+    tuple_iarchive& operator>>(std::unordered_map<size_t, T>& m) {
+        return *this;
+    }
 
     tuple_iarchive& operator>>(py::str& m) {
         return operator>>(static_cast<py::object&>(m));

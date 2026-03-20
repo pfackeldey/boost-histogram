@@ -95,6 +95,7 @@ _histograms: set[type[CppHistogram]] = {
     _core.hist.any_mean,
     _core.hist.any_weighted_mean,
     _core.hist.any_multi_cell,
+    _core.hist.any_int64s,
 }
 
 logger = logging.getLogger(__name__)

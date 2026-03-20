@@ -20,7 +20,12 @@
 #include <cstdint>
 #include <type_traits>
 
+#include <unordered_map>
+
 namespace storage {
+
+template <typename T>
+using sparse_storage = bh::storage_adaptor<std::unordered_map<size_t, T>>;
 
 // Names match Python names
 using int64         = bh::dense_storage<int64_t>;
@@ -31,6 +36,9 @@ using weight        = bh::dense_storage<accumulators::weighted_sum<double>>;
 using multi_cell    = bh::multi_cell<double>;
 using mean          = bh::dense_storage<accumulators::mean<double>>;
 using weighted_mean = bh::dense_storage<accumulators::weighted_mean<double>>;
+
+using int64s  = sparse_storage<int64_t>;
+using weights = sparse_storage<accumulators::weighted_sum<double>>;
 
 // Allow repr to show python name
 template <class S>
@@ -76,6 +84,16 @@ inline const char* name<mean>() {
 template <>
 inline const char* name<weighted_mean>() {
     return "weighted_mean";
+}
+
+template <>
+inline const char* name<int64s>() {
+    return "int64s";
+}
+
+template <>
+inline const char* name<weights>() {
+    return "weights";
 }
 
 } // namespace storage

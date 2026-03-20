@@ -11,6 +11,7 @@ __all__ = [
     "AtomicInt64",
     "Double",
     "Int64",
+    "Int64Sparse",
     "Mean",
     "MultiCell",
     "Storage",
@@ -83,3 +84,7 @@ class MultiCell(store.multi_cell, Storage, family=boost_histogram):
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.nelem})"
+
+
+class Int64Sparse(store.int64s, Storage, family=boost_histogram):
+    accumulator = int

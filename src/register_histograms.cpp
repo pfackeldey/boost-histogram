@@ -56,4 +56,14 @@ void register_histograms(py::module& hist) {
         "any_multi_cell",
         "N-dimensional histogram for storing multiple cells at once with any axis "
         "types.");
+
+    register_histogram<storage::int64s>(
+        hist,
+        "any_int64s",
+        "N-dimensional histogram for sparse 64-bit integer data with any axis types.");
+
+    register_histogram<storage::weights>(
+        hist,
+        "any_weights",
+        "N-dimensional histogram for sparse weighted data with any axis types.");
 }

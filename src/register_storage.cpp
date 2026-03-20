@@ -40,4 +40,10 @@ void register_storages(py::module& storage) {
         storage,
         "multi_cell",
         "Dense storage which tracks sums of cell entries for multiple cells per entry");
+
+    register_storage<storage::int64s>(
+        storage, "int64s", "Sparse storage for 64-bit integers");
+
+    // register_storage<storage::weights>(
+    //     storage, "weights", "Sparse storage for weighted sums");
 }
